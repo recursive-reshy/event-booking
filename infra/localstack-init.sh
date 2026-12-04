@@ -8,7 +8,8 @@ queue="Group${group}_Booking_Queue"
 dlq="Group${group}_Booking_DLQ"
 topic="Group${group}_Booking_Confirmations"
 
-awslocal s3api create-bucket --bucket "$bucket"
+awslocal s3api create-bucket --bucket "$bucket" \
+  --create-bucket-configuration "LocationConstraint=${AWS_DEFAULT_REGION}"
 # The browser uploads posters straight to the bucket from the Vite dev server.
 awslocal s3api put-bucket-cors --bucket "$bucket" --cors-configuration '{
   "CORSRules": [ {

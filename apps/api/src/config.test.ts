@@ -10,10 +10,10 @@ const required = {
   APP_GROUP: 'Group3',
   DATABASE_URL: 'postgresql://u:p@localhost:5432/db',
   JWT_SECRET: 'a-secret-that-is-at-least-32-characters',
-  AWS_REGION: 'us-east-1',
+  AWS_REGION: 'ap-southeast-1',
   S3_POSTERS_BUCKET: 'group3-event-posters',
-  SQS_BOOKING_QUEUE_URL: 'https://sqs.us-east-1.amazonaws.com/1/Group3_Booking_Queue',
-  SNS_CONFIRMATIONS_TOPIC_ARN: 'arn:aws:sns:us-east-1:1:Group3_Booking_Confirmations',
+  SQS_BOOKING_QUEUE_URL: 'https://sqs.ap-southeast-1.amazonaws.com/1/Group3_Booking_Queue',
+  SNS_CONFIRMATIONS_TOPIC_ARN: 'arn:aws:sns:ap-southeast-1:1:Group3_Booking_Confirmations',
   METRICS_NAMESPACE: 'Group3/EventBooking',
 }
 
