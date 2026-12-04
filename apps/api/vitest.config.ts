@@ -9,14 +9,16 @@ export default defineConfig( {
     env: {
       NODE_ENV: 'test',
       LOG_LEVEL: 'silent',
-      APP_GROUP: 'GroupX',
+      APP_GROUP: 'Group3',
       DATABASE_URL: 'postgresql://unit:unit@localhost:5432/unused',
       JWT_SECRET: 'unit-test-jwt-secret-at-least-32-characters',
       AWS_REGION: 'us-east-1',
-      S3_POSTERS_BUCKET: 'groupx-posters',
-      SQS_BOOKING_QUEUE_URL: 'https://sqs.us-east-1.amazonaws.com/000000000000/GroupX_Booking_Queue',
-      SNS_NOTIFICATIONS_TOPIC_ARN: 'arn:aws:sns:us-east-1:000000000000:GroupX_Notifications',
-      METRICS_NAMESPACE: 'GroupX/EventBooking',
+      S3_POSTERS_BUCKET: 'group3-event-posters',
+      SQS_BOOKING_QUEUE_URL:
+        'https://sqs.us-east-1.amazonaws.com/000000000000/Group3_Booking_Queue',
+      SNS_CONFIRMATIONS_TOPIC_ARN:
+        'arn:aws:sns:us-east-1:000000000000:Group3_Booking_Confirmations',
+      METRICS_NAMESPACE: 'Group3/EventBooking',
     },
     include: [ 'src/**/*.test.ts' ],
     exclude: [ 'src/**/*.int.test.ts' ],

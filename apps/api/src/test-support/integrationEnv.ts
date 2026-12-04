@@ -2,17 +2,17 @@
 const LOCALSTACK_DEFAULTS = {
   NODE_ENV: 'test',
   LOG_LEVEL: 'silent',
-  APP_GROUP: 'GroupX',
+  APP_GROUP: 'Group3',
   JWT_SECRET: 'integration-jwt-secret-at-least-32-characters',
   AWS_REGION: 'us-east-1',
   AWS_ENDPOINT_URL: 'http://localhost:4566',
   AWS_ACCESS_KEY_ID: 'test',
   AWS_SECRET_ACCESS_KEY: 'test',
-  S3_POSTERS_BUCKET: 'groupx-posters',
+  S3_POSTERS_BUCKET: 'group3-event-posters',
   SQS_BOOKING_QUEUE_URL:
-    'http://sqs.us-east-1.localhost.localstack.cloud:4566/000000000000/GroupX_Booking_Queue',
-  SNS_NOTIFICATIONS_TOPIC_ARN: 'arn:aws:sns:us-east-1:000000000000:GroupX_Notifications',
-  METRICS_NAMESPACE: 'GroupX/EventBooking',
+    'http://sqs.us-east-1.localhost.localstack.cloud:4566/000000000000/Group3_Booking_Queue',
+  SNS_CONFIRMATIONS_TOPIC_ARN: 'arn:aws:sns:us-east-1:000000000000:Group3_Booking_Confirmations',
+  METRICS_NAMESPACE: 'Group3/EventBooking',
 } as const
 
 const TEST_DATABASE_URL = 'postgresql://booking:booking@localhost:5432/event_booking_test'
