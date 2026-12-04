@@ -1,0 +1,39 @@
+# Local development only: Postgres and LocalStack stand in for RDS and the AWS services.
+name: event-booking
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: booking
+      POSTGRES_PASSWORD: booking
+      POSTGRES_DB: event_booking
+    ports:
+      - '127.0.0.1:5432:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./infra/postgres-init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: [ 'CMD', 'pg_isready', '-h', '127.0.0.1', '-U', 'booking', '-d', 'event_booking' ]
+      interval: 3s
+      retries: 20
+
+  localstack:
+    # Pinned: releases from 2026.03 on need an auth token.
+    image: localstack/localstack:4.14.0
+    environment:
+      SERVICES: s3,sqs,sns,cloudwatch,ssm
+      AWS_DEFAULT_REGION: us-east-1
+      GROUP_NUMBER: ${GROUP_NUMBER:-3}
+    ports:
+      - '127.0.0.1:4566:4566'
+    volumes:
+      - ./infra/localstack-init.sh:/etc/localstack/init/ready.d/init.sh:ro
+    healthcheck:
+      # Healthy once the init script has finished.
+      test: [ 'CMD-SHELL', 'curl -sf localhost:4566/_localstack/init/ready | grep -q "\"completed\": true"' ]
+      interval: 3s
+      retries: 30
+
+volumes:
+  postgres-data:
