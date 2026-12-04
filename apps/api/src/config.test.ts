@@ -24,6 +24,7 @@ describe( 'parseConfig', () => {
       NODE_ENV: 'development',
       PORT: 3000,
       LOG_LEVEL: 'info',
+      COOKIE_SECURE: false,
     } )
   } )
 
@@ -40,6 +41,11 @@ describe( 'parseConfig', () => {
     expect( config.SSM_PARAMETER_PATH ).toBe( '/group3/event-booking/' )
   } )
 
+  it( 'turns COOKIE_SECURE into a boolean', () => {
+    expect( parseConfig( { ...required, COOKIE_SECURE: 'true' } ).COOKIE_SECURE ).toBe( true )
+    expect( parseConfig( { ...required, COOKIE_SECURE: 'false' } ).COOKIE_SECURE ).toBe( false )
+  } )
+
   it.each( Object.keys( required ) )( 'rejects a missing %s', ( name ) => {
     expect( () => parseConfig( { ...required, [ name ]: undefined } ) ).toThrow( name )
   } )
@@ -52,6 +58,7 @@ describe( 'parseConfig', () => {
     [ 'DATABASE_URL', 'not-a-url' ],
     [ 'JWT_SECRET', 'too-short' ],
     [ 'AWS_ENDPOINT_URL', 'not-a-url' ],
+    [ 'COOKIE_SECURE', 'yes' ],
   ] )( 'rejects an invalid %s', ( name, value ) => {
     expect( () => parseConfig( { ...required, [ name ]: value } ) ).toThrow( name )
   } )
