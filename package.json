@@ -11,6 +11,9 @@
     "test": "pnpm -r test",
     "test:int": "pnpm --filter @event-booking/api test:int",
     "lint": "pnpm -r lint",
-    "typecheck": "pnpm -r typecheck"
+    "typecheck": "pnpm -r typecheck",
+    "db:generate": "pnpm --filter @event-booking/api db:generate",
+    "db:migrate": "pnpm --filter @event-booking/api db:migrate",
+    "db:seed": "pnpm --filter @event-booking/api db:seed"
   }
 }
