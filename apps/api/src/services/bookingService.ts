@@ -1,14 +1,16 @@
 // Packages
-import type { BookingAccepted, CreateBookingRequest } from '@event-booking/shared'
+import type { Booking, BookingAccepted, CreateBookingRequest } from '@event-booking/shared'
 // Local
 import type { BookingQueue } from '#src/aws/sqs.js'
 import { AppError } from '#src/errors.js'
-import type { BookingRepository } from '#src/repositories/bookingRepository.js'
+import type { BookingRecord, BookingRepository } from '#src/repositories/bookingRepository.js'
 import type { EventRepository } from '#src/repositories/eventRepository.js'
 import { eventNotFound } from './eventService.js'
 
 export type BookingService = {
   request: ( userId: string, input: CreateBookingRequest ) => Promise<BookingAccepted>
+  get: ( userId: string, id: string ) => Promise<Booking>
+  listMine: ( userId: string ) => Promise<Booking[]>
 }
 
 type Dependencies = {
@@ -16,6 +18,21 @@ type Dependencies = {
   eventRepo: EventRepository
   queue: BookingQueue
 }
+
+export const bookingNotFound = (): AppError =>
+  new AppError( 404, 'BOOKING_NOT_FOUND', 'Booking not found' )
+
+// Picks fields rather than spreading, so the user id stays on the server.
+const toBookingDto = (
+  { id, quantity, status, failureReason, createdAt, event }: BookingRecord,
+): Booking => ( {
+  id,
+  quantity,
+  status,
+  failureReason,
+  createdAt: createdAt.toISOString(),
+  event: { ...event, startsAt: event.startsAt.toISOString() },
+} )
 
 export const createBookingService = (
   { bookingRepo, eventRepo, queue }: Dependencies,
@@ -34,4 +51,13 @@ export const createBookingService = (
     await queue.send( id )
     return { id, status: 'PENDING' }
   },
+  get: async ( userId, id ) => {
+    const record = await bookingRepo.findById( id )
+    // Someone else's booking looks the same as none, so ids can't be probed.
+    if( record?.userId !== userId ) {
+      throw bookingNotFound()
+    }
+    return toBookingDto( record )
+  },
+  listMine: async ( userId ) => ( await bookingRepo.listByUser( userId ) ).map( toBookingDto ),
 } )

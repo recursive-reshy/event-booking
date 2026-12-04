@@ -55,3 +55,39 @@ describe( 'bookingService.request', () => {
     await expect( service.request( userId, input ) ).rejects.toThrow( 'SQS down' )
   } )
 } )
+
+const dto = {
+  id: bookingRecord.id,
+  quantity: 2,
+  status: 'PENDING',
+  failureReason: null,
+  createdAt: '2030-01-01T10:00:00.000Z',
+  event: { id: eventRecord.id, title: 'Gig', venue: 'Hall', startsAt: '2030-01-02T19:00:00.000Z' },
+}
+
+describe( 'bookingService.get', () => {
+  it( 'returns the owner their booking, without the user id', async () => {
+    await expect( setup().service.get( userId, bookingRecord.id ) ).resolves.toEqual( dto )
+  } )
+
+  it.each( [
+    [ 'someone else\'s', bookingRecord ],
+    [ 'a missing', null ],
+  ] )( 'answers 404 for %s booking', async ( _name, record ) => {
+    const { deps, service } = setup()
+    vi.mocked( deps.bookingRepo.findById ).mockResolvedValue( record )
+
+    await expect( service.get( 'another-user', bookingRecord.id ) )
+      .rejects.toMatchObject( { status: 404, code: 'BOOKING_NOT_FOUND' } )
+  } )
+} )
+
+describe( 'bookingService.listMine', () => {
+  it( 'lists the bookings of that user', async () => {
+    const { deps, service } = setup()
+
+    await expect( service.listMine( userId ) ).resolves.toEqual( [ dto ] )
+
+    expect( deps.bookingRepo.listByUser ).toHaveBeenCalledWith( userId )
+  } )
+} )

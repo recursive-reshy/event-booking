@@ -60,3 +60,46 @@ describe( 'POST /api/bookings', () => {
     expect( response.body ).toMatchObject( { error: { code: 'SOLD_OUT' } } )
   } )
 } )
+
+const id = '00000000-0000-4000-8000-000000000002'
+
+describe( 'GET /api/bookings/:id', () => {
+  it( 'asks for the booking as the signed-in user', async () => {
+    const { app, deps, cookie } = await setup()
+
+    const response = await request( app ).get( `/api/bookings/${ id }` ).set( 'Cookie', cookie )
+
+    expect( response.status ).toBe( 200 )
+    expect( deps.bookingService.get ).toHaveBeenCalledWith( 'user-1', id )
+  } )
+
+  it( 'returns 404 for an id that is not a UUID, without calling the service', async () => {
+    const { app, deps, cookie } = await setup()
+
+    const response = await request( app ).get( '/api/bookings/nope' ).set( 'Cookie', cookie )
+
+    expect( response.status ).toBe( 404 )
+    expect( response.body ).toMatchObject( { error: { code: 'BOOKING_NOT_FOUND' } } )
+    expect( deps.bookingService.get ).not.toHaveBeenCalled()
+  } )
+} )
+
+describe( 'GET /api/me/bookings', () => {
+  it( 'lists the signed-in user\'s bookings', async () => {
+    const { app, deps, cookie } = await setup()
+
+    const response = await request( app ).get( '/api/me/bookings' ).set( 'Cookie', cookie )
+
+    expect( response.status ).toBe( 200 )
+    expect( response.body ).toEqual( [] )
+    expect( deps.bookingService.listMine ).toHaveBeenCalledWith( 'user-1' )
+  } )
+} )
+
+describe( 'reading bookings', () => {
+  it.each( [ `/api/bookings/${ id }`, '/api/me/bookings' ] )( '%s needs sign-in', async ( url ) => {
+    const { app } = await setup()
+
+    expect( ( await request( app ).get( url ) ).status ).toBe( 401 )
+  } )
+} )

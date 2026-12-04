@@ -14,6 +14,7 @@ import { createAuthRouter } from './routes/authRoutes.js'
 import { createBookingRouter } from './routes/bookingRoutes.js'
 import { createEventRouter } from './routes/eventRoutes.js'
 import { createHealthRouter } from './routes/healthRoutes.js'
+import { createMeRouter } from './routes/meRoutes.js'
 import type { AuthService } from './services/authService.js'
 import type { BookingService } from './services/bookingService.js'
 import type { EventService } from './services/eventService.js'
@@ -53,6 +54,7 @@ export const createApp = ( {
   app.use( '/api/auth', createAuthRouter( authController, requireAuth ) )
   app.use( '/api/events', createEventRouter( eventController, posterController, adminOnly ) )
   app.use( '/api/bookings', createBookingRouter( bookingController, requireAuth ) )
+  app.use( '/api/me', createMeRouter( bookingController, requireAuth ) )
 
   app.use( '/api', () => {
     throw new AppError( 404, 'NOT_FOUND', 'Route not found' )

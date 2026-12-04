@@ -9,5 +9,6 @@ export const createBookingRouter = (
 ): Router => {
   const router = Router()
   router.post( '/', requireAuth, controller.create )
+  router.get( '/:id', requireAuth, controller.get )
   return router
 }
