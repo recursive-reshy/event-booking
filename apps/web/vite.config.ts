@@ -17,5 +17,6 @@ export default defineConfig( {
     environment: 'jsdom',
     setupFiles: [ './src/test-support/setup.ts' ],
     restoreMocks: true,
+    unstubGlobals: true,
   },
 } )
