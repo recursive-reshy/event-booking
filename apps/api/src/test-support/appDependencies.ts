@@ -20,6 +20,11 @@ export const appDependencies = (
     update: vi.fn().mockResolvedValue( eventDto ),
   },
   posterService: { startUpload: vi.fn(), confirmUpload: vi.fn() },
+  bookingService: {
+    request: vi.fn().mockResolvedValue( {
+      id: '00000000-0000-4000-8000-000000000002', status: 'PENDING',
+    } ),
+  },
   tokenService: createTokenService( { secret: 'a-secret-that-is-at-least-32-characters' } ),
   cookieSecure: false,
   ...overrides,
