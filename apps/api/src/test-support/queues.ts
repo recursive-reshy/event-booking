@@ -44,3 +44,20 @@ export const createTestQueues = async ( client: SQSClient ): Promise<TestQueues>
     },
   }
 }
+
+export const queueAttributes = async (
+  client: SQSClient,
+  queueUrl: string,
+): Promise<Record<string, string>> => {
+  const command = new GetQueueAttributesCommand( {
+    QueueUrl: queueUrl, AttributeNames: [ 'All' ],
+  } )
+  return ( await client.send( command ) ).Attributes ?? {}
+}
+
+// Waiting plus in flight: 0 once every message has been deleted or moved away.
+export const queueDepth = async ( client: SQSClient, queueUrl: string ): Promise<number> => {
+  const attributes = await queueAttributes( client, queueUrl )
+  return Number( attributes.ApproximateNumberOfMessages ) +
+    Number( attributes.ApproximateNumberOfMessagesNotVisible )
+}
