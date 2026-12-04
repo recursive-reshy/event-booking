@@ -1,0 +1,16 @@
+{
+  "name": "event-booking",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @event-booking/api --filter @event-booking/web dev",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "test:int": "pnpm --filter @event-booking/api test:int",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck"
+  }
+}
