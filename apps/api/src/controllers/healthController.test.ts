@@ -5,11 +5,11 @@ import {
 } from 'vitest'
 // Local
 import { createApp } from '#src/app.js'
-import { createLogger } from '#src/logger.js'
+import { appDependencies } from '#src/test-support/appDependencies.js'
 
 const getHealth = async ( healthy: boolean ): Promise<request.Response> => {
   const healthService = { check: vi.fn().mockResolvedValue( healthy ) }
-  const app = createApp( { logger: createLogger( 'silent' ), healthService } )
+  const app = createApp( appDependencies( { healthService } ) )
   return request( app ).get( '/api/health' )
 }
 

@@ -1,10 +1,20 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.tsx'
+import { createBrowserRouter } from 'react-router'
+import { App } from './App'
+import { createQueryClient } from './queryClient'
+import { routes } from './routes'
 
-createRoot(document.getElementById('root')!).render(
+const container = document.getElementById( 'root' )
+if( !container ) {
+  throw new Error( 'index.html has no #root element' )
+}
+
+const router = createBrowserRouter( routes )
+const queryClient = createQueryClient()
+
+createRoot( container ).render(
   <StrictMode>
-    <App />
+    <App router={ router } queryClient={ queryClient } />
   </StrictMode>,
 )

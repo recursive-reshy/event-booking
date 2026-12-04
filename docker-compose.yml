@@ -23,7 +23,7 @@ services:
     image: localstack/localstack:4.14.0
     environment:
       SERVICES: s3,sqs,sns,cloudwatch,ssm
-      AWS_DEFAULT_REGION: us-east-1
+      AWS_DEFAULT_REGION: ap-southeast-1
       GROUP_NUMBER: ${GROUP_NUMBER:-3}
     ports:
       - '127.0.0.1:4566:4566'

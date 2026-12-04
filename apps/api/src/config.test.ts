@@ -10,10 +10,10 @@ const required = {
   APP_GROUP: 'Group3',
   DATABASE_URL: 'postgresql://u:p@localhost:5432/db',
   JWT_SECRET: 'a-secret-that-is-at-least-32-characters',
-  AWS_REGION: 'us-east-1',
+  AWS_REGION: 'ap-southeast-1',
   S3_POSTERS_BUCKET: 'group3-event-posters',
-  SQS_BOOKING_QUEUE_URL: 'https://sqs.us-east-1.amazonaws.com/1/Group3_Booking_Queue',
-  SNS_CONFIRMATIONS_TOPIC_ARN: 'arn:aws:sns:us-east-1:1:Group3_Booking_Confirmations',
+  SQS_BOOKING_QUEUE_URL: 'https://sqs.ap-southeast-1.amazonaws.com/1/Group3_Booking_Queue',
+  SNS_CONFIRMATIONS_TOPIC_ARN: 'arn:aws:sns:ap-southeast-1:1:Group3_Booking_Confirmations',
   METRICS_NAMESPACE: 'Group3/EventBooking',
 }
 
@@ -24,6 +24,7 @@ describe( 'parseConfig', () => {
       NODE_ENV: 'development',
       PORT: 3000,
       LOG_LEVEL: 'info',
+      COOKIE_SECURE: false,
     } )
   } )
 
@@ -40,6 +41,11 @@ describe( 'parseConfig', () => {
     expect( config.SSM_PARAMETER_PATH ).toBe( '/group3/event-booking/' )
   } )
 
+  it( 'turns COOKIE_SECURE into a boolean', () => {
+    expect( parseConfig( { ...required, COOKIE_SECURE: 'true' } ).COOKIE_SECURE ).toBe( true )
+    expect( parseConfig( { ...required, COOKIE_SECURE: 'false' } ).COOKIE_SECURE ).toBe( false )
+  } )
+
   it.each( Object.keys( required ) )( 'rejects a missing %s', ( name ) => {
     expect( () => parseConfig( { ...required, [ name ]: undefined } ) ).toThrow( name )
   } )
@@ -52,6 +58,7 @@ describe( 'parseConfig', () => {
     [ 'DATABASE_URL', 'not-a-url' ],
     [ 'JWT_SECRET', 'too-short' ],
     [ 'AWS_ENDPOINT_URL', 'not-a-url' ],
+    [ 'COOKIE_SECURE', 'yes' ],
   ] )( 'rejects an invalid %s', ( name, value ) => {
     expect( () => parseConfig( { ...required, [ name ]: value } ) ).toThrow( name )
   } )

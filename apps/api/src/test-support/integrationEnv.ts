@@ -4,14 +4,15 @@ const LOCALSTACK_DEFAULTS = {
   LOG_LEVEL: 'silent',
   APP_GROUP: 'Group3',
   JWT_SECRET: 'integration-jwt-secret-at-least-32-characters',
-  AWS_REGION: 'us-east-1',
+  AWS_REGION: 'ap-southeast-1',
   AWS_ENDPOINT_URL: 'http://localhost:4566',
   AWS_ACCESS_KEY_ID: 'test',
   AWS_SECRET_ACCESS_KEY: 'test',
   S3_POSTERS_BUCKET: 'group3-event-posters',
   SQS_BOOKING_QUEUE_URL:
-    'http://sqs.us-east-1.localhost.localstack.cloud:4566/000000000000/Group3_Booking_Queue',
-  SNS_CONFIRMATIONS_TOPIC_ARN: 'arn:aws:sns:us-east-1:000000000000:Group3_Booking_Confirmations',
+    'http://sqs.ap-southeast-1.localhost.localstack.cloud:4566/000000000000/Group3_Booking_Queue',
+  SNS_CONFIRMATIONS_TOPIC_ARN:
+    'arn:aws:sns:ap-southeast-1:000000000000:Group3_Booking_Confirmations',
   METRICS_NAMESPACE: 'Group3/EventBooking',
 } as const
 

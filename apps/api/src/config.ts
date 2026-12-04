@@ -9,6 +9,9 @@ const envSchema = z.object( {
   APP_GROUP: z.string().regex( /^Group\d+$/ ),
   DATABASE_URL: z.url(),
   JWT_SECRET: z.string().min( 32 ),
+  // Only true behind HTTPS: browsers drop Secure cookies sent over plain HTTP.
+  COOKIE_SECURE: z.enum( [ 'true', 'false' ] ).default( 'false' )
+    .transform( ( value ) => value === 'true' ),
   AWS_REGION: z.string().min( 1 ),
   // Local only: points the SDK at LocalStack.
   AWS_ENDPOINT_URL: z.url().optional(),

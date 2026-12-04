@@ -4,12 +4,12 @@ import { describe, expect, it } from 'vitest'
 // Local
 import { createApp } from './app.js'
 import { createLogger } from './logger.js'
+import { appDependencies } from './test-support/appDependencies.js'
 
 const setup = (): { app: ReturnType<typeof createApp>, lines: string[] } => {
   const lines: string[] = []
   const logger = createLogger( 'info', { write: ( line: string ) => { lines.push( line ) } } )
-  const healthService = { check: () => Promise.resolve( true ) }
-  return { app: createApp( { logger, healthService } ), lines }
+  return { app: createApp( appDependencies( { logger } ) ), lines }
 }
 
 describe( 'createApp', () => {
