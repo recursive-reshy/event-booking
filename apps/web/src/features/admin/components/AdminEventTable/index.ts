@@ -1,0 +1,1 @@
+export { AdminEventTable } from './AdminEventTable'

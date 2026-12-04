@@ -1,0 +1,1 @@
+export { NewEventPage } from './NewEventPage'
