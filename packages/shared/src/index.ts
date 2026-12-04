@@ -9,3 +9,4 @@ export type HealthResponse = z.infer<typeof healthResponseSchema>
 
 export * from './auth.js'
 export * from './events.js'
+export * from './bookings.js'
