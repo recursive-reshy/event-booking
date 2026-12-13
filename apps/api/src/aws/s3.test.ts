@@ -8,13 +8,13 @@ import { createPosterStorage, createS3Client } from './s3.js'
 // Presigning is pure signing: no network. The credentials are dummies.
 const client = createS3Client( { region: 'ap-southeast-1' } )
 client.config.credentials = () => Promise.resolve( { accessKeyId: 'x', secretAccessKey: 'y' } )
-const storage = createPosterStorage( { client, bucket: 'group3-event-posters' } )
+const storage = createPosterStorage( { client, bucket: 'group2-event-posters' } )
 
 describe( 'posterStorage.presignGet', () => {
   it( 'signs a 15 minute GET for the object in the configured bucket', async () => {
     const url = new URL( await storage.presignGet( 'posters/e1/a.png' ) )
 
-    expect( url.host ).toBe( 'group3-event-posters.s3.ap-southeast-1.amazonaws.com' )
+    expect( url.host ).toBe( 'group2-event-posters.s3.ap-southeast-1.amazonaws.com' )
     expect( url.pathname ).toBe( '/posters/e1/a.png' )
     expect( url.searchParams.get( 'X-Amz-Expires' ) ).toBe( '900' )
     expect( url.searchParams.has( 'X-Amz-Signature' ) ).toBe( true )
@@ -45,7 +45,7 @@ describe( 'posterStorage.presignPost', () => {
       expiration: string
       conditions: unknown[]
     }
-    expect( url ).toBe( 'https://group3-event-posters.s3.ap-southeast-1.amazonaws.com/' )
+    expect( url ).toBe( 'https://group2-event-posters.s3.ap-southeast-1.amazonaws.com/' )
     expect( fields ).toMatchObject( { 'key': 'posters/e1/a.png', 'Content-Type': 'image/png' } )
     expect( policy.conditions ).toContainEqual( [ 'content-length-range', 1, 5_242_880 ] )
     expect( policy.conditions ).toContainEqual( [ 'eq', '$Content-Type', 'image/png' ] )

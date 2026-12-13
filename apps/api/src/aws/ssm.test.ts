@@ -6,7 +6,7 @@ import {
 // Local
 import { createSsmClient, readParameters } from './ssm.js'
 
-const path = '/group3/event-booking/'
+const path = '/group2/event-booking/'
 
 describe( 'readParameters', () => {
   it( 'reads every page, decrypted, keyed by the name after the path', async () => {

@@ -5,7 +5,7 @@ set -euo pipefail
 
 # --- Set per launch template version ---
 RELEASE='CHANGE_ME'
-GROUP_NUMBER=3
+GROUP_NUMBER=2
 # ---------------------------------------
 
 if [[ "$RELEASE" == 'CHANGE_ME' ]]; then

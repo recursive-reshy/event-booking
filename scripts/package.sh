@@ -1,9 +1,9 @@
 #!/bin/bash
 # Builds the workspace and uploads releases/<version>.tgz to the artifacts bucket (TRD §9).
-# Usage: ARTIFACTS_BUCKET=group3-artifacts scripts/package.sh [version]
+# Usage: ARTIFACTS_BUCKET=group2-artifacts scripts/package.sh [version]
 set -euo pipefail
 
-bucket="${ARTIFACTS_BUCKET:?ARTIFACTS_BUCKET is required, e.g. group3-artifacts}"
+bucket="${ARTIFACTS_BUCKET:?ARTIFACTS_BUCKET is required, e.g. group2-artifacts}"
 cd "$(dirname "$0")/.."
 
 version="${1:-}"

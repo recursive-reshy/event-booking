@@ -6,7 +6,7 @@ import {
 // Local
 import { createBookingMetrics, createCloudWatchClient } from './metrics.js'
 
-const namespace = 'Group3/EventBooking'
+const namespace = 'Group2/EventBooking'
 const processed = { MetricName: 'BookingsProcessed', Unit: 'Count', Value: 1 }
 const latency = { MetricName: 'BookingLatencyMs', Unit: 'Milliseconds', Value: 250 }
 const failed = {

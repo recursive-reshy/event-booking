@@ -6,7 +6,7 @@ import {
 // Local
 import { createConfirmationPublisher, createSnsClient } from './sns.js'
 
-const topicArn = 'arn:aws:sns:ap-southeast-1:000000000000:Group3_Booking_Confirmations'
+const topicArn = 'arn:aws:sns:ap-southeast-1:000000000000:Group2_Booking_Confirmations'
 
 describe( 'confirmationPublisher.publish', () => {
   it( 'publishes a plain text confirmation to the configured topic', async () => {

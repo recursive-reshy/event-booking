@@ -24,7 +24,7 @@ services:
     environment:
       SERVICES: s3,sqs,sns,cloudwatch,ssm
       AWS_DEFAULT_REGION: ap-southeast-1
-      GROUP_NUMBER: ${GROUP_NUMBER:-3}
+      GROUP_NUMBER: ${GROUP_NUMBER:-2}
     ports:
       - '127.0.0.1:4566:4566'
     volumes:

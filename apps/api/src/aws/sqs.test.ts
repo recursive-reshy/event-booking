@@ -6,7 +6,7 @@ import {
 // Local
 import { createBookingQueue, createSqsClient } from './sqs.js'
 
-const queueUrl = 'https://sqs.ap-southeast-1.amazonaws.com/000000000000/Group3_Booking_Queue'
+const queueUrl = 'https://sqs.ap-southeast-1.amazonaws.com/000000000000/Group2_Booking_Queue'
 
 const setup = ( response: object = {} ) => {
   const client = createSqsClient( { region: 'ap-southeast-1' } )

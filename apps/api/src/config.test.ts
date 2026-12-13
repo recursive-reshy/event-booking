@@ -10,14 +10,14 @@ import {
 import { loadConfig, parseConfig } from './config.js'
 
 const required = {
-  APP_GROUP: 'Group3',
+  APP_GROUP: 'Group2',
   DATABASE_URL: 'postgresql://u:p@localhost:5432/db',
   JWT_SECRET: 'a-secret-that-is-at-least-32-characters',
   AWS_REGION: 'ap-southeast-1',
-  S3_POSTERS_BUCKET: 'group3-event-posters',
-  SQS_BOOKING_QUEUE_URL: 'https://sqs.ap-southeast-1.amazonaws.com/1/Group3_Booking_Queue',
-  SNS_CONFIRMATIONS_TOPIC_ARN: 'arn:aws:sns:ap-southeast-1:1:Group3_Booking_Confirmations',
-  METRICS_NAMESPACE: 'Group3/EventBooking',
+  S3_POSTERS_BUCKET: 'group2-event-posters',
+  SQS_BOOKING_QUEUE_URL: 'https://sqs.ap-southeast-1.amazonaws.com/1/Group2_Booking_Queue',
+  SNS_CONFIRMATIONS_TOPIC_ARN: 'arn:aws:sns:ap-southeast-1:1:Group2_Booking_Confirmations',
+  METRICS_NAMESPACE: 'Group2/EventBooking',
 }
 
 describe( 'parseConfig', () => {
@@ -36,12 +36,12 @@ describe( 'parseConfig', () => {
       ...required,
       PORT: '8080',
       AWS_ENDPOINT_URL: 'http://localhost:4566',
-      SSM_PARAMETER_PATH: '/group3/event-booking/',
+      SSM_PARAMETER_PATH: '/group2/event-booking/',
     } )
 
     expect( config.PORT ).toBe( 8080 )
     expect( config.AWS_ENDPOINT_URL ).toBe( 'http://localhost:4566' )
-    expect( config.SSM_PARAMETER_PATH ).toBe( '/group3/event-booking/' )
+    expect( config.SSM_PARAMETER_PATH ).toBe( '/group2/event-booking/' )
   } )
 
   it( 'turns COOKIE_SECURE into a boolean', () => {
@@ -75,7 +75,7 @@ describe( 'parseConfig', () => {
 
 describe( 'loadConfig', () => {
   const { DATABASE_URL, JWT_SECRET, ...nonSecret } = required
-  const path = '/group3/event-booking/'
+  const path = '/group2/event-booking/'
 
   const mockSsm = ( parameters: Record<string, string> ) =>
     vi.spyOn( SSMClient.prototype, 'send' ).mockResolvedValue( {
@@ -104,7 +104,7 @@ describe( 'loadConfig', () => {
 
     const config = await loadConfig( { ...nonSecret, SSM_PARAMETER_PATH: path } )
 
-    expect( config.APP_GROUP ).toBe( 'Group3' )
+    expect( config.APP_GROUP ).toBe( 'Group2' )
   } )
 
   it( 'rejects when a secret is not in the parameter path', async () => {
