@@ -1,5 +1,7 @@
 // Packages
 import { z } from 'zod'
+// Local
+import { createSsmClient, readParameters } from './aws/ssm.js'
 
 const envSchema = z.object( {
   NODE_ENV: z.enum( [ 'development', 'test', 'production' ] ).default( 'development' ),
@@ -28,4 +30,17 @@ export type Config = z.infer<typeof envSchema>
 export const parseConfig = ( env: Record<string, string | undefined> ): Config =>
   envSchema.parse( env )
 
-export const config = parseConfig( process.env )
+// In AWS the two secrets come from Parameter Store, so they are never written to disk.
+export const loadConfig = async ( env: Record<string, string | undefined> ): Promise<Config> => {
+  const path = env.SSM_PARAMETER_PATH
+  if( !path ) {
+    return parseConfig( env )
+  }
+  const client = createSsmClient( {
+    region: env.AWS_REGION ?? '', endpoint: env.AWS_ENDPOINT_URL,
+  } )
+  const { DATABASE_URL, JWT_SECRET } = await readParameters( client, path )
+  return parseConfig( { ...env, DATABASE_URL, JWT_SECRET } )
+}
+
+export const config = await loadConfig( process.env )
