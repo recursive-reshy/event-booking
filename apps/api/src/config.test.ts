@@ -2,9 +2,12 @@
 import { readFileSync } from 'node:fs'
 import { parseEnv } from 'node:util'
 // Packages
-import { describe, expect, it } from 'vitest'
+import { SSMClient } from '@aws-sdk/client-ssm'
+import {
+  describe, expect, it, vi,
+} from 'vitest'
 // Local
-import { parseConfig } from './config.js'
+import { loadConfig, parseConfig } from './config.js'
 
 const required = {
   APP_GROUP: 'Group3',
@@ -67,5 +70,47 @@ describe( 'parseConfig', () => {
     const example = parseEnv( readFileSync( '.env.example', 'utf8' ) )
 
     expect( () => parseConfig( example ) ).not.toThrow()
+  } )
+} )
+
+describe( 'loadConfig', () => {
+  const { DATABASE_URL, JWT_SECRET, ...nonSecret } = required
+  const path = '/group3/event-booking/'
+
+  const mockSsm = ( parameters: Record<string, string> ) =>
+    vi.spyOn( SSMClient.prototype, 'send' ).mockResolvedValue( {
+      Parameters: Object.entries( parameters )
+        .map( ( [ name, Value ] ) => ( { Name: `${path}${name}`, Value } ) ),
+    } as never )
+
+  it( 'leaves SSM alone when SSM_PARAMETER_PATH is unset', async () => {
+    const send = mockSsm( {} )
+
+    await expect( loadConfig( required ) ).resolves.toEqual( parseConfig( required ) )
+    expect( send ).not.toHaveBeenCalled()
+  } )
+
+  it( 'takes the secrets from the parameter path', async () => {
+    mockSsm( { DATABASE_URL, JWT_SECRET } )
+
+    const config = await loadConfig( { ...nonSecret, SSM_PARAMETER_PATH: path } )
+
+    expect( config.DATABASE_URL ).toBe( DATABASE_URL )
+    expect( config.JWT_SECRET ).toBe( JWT_SECRET )
+  } )
+
+  it( 'lets no other parameter override the environment', async () => {
+    mockSsm( { DATABASE_URL, JWT_SECRET, APP_GROUP: 'Group9' } )
+
+    const config = await loadConfig( { ...nonSecret, SSM_PARAMETER_PATH: path } )
+
+    expect( config.APP_GROUP ).toBe( 'Group3' )
+  } )
+
+  it( 'rejects when a secret is not in the parameter path', async () => {
+    mockSsm( { DATABASE_URL } )
+
+    await expect( loadConfig( { ...nonSecret, SSM_PARAMETER_PATH: path } ) )
+      .rejects.toThrow( 'JWT_SECRET' )
   } )
 } )
