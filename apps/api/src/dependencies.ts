@@ -1,3 +1,5 @@
+// Node
+import { resolve } from 'node:path'
 // Packages
 import type { Logger } from 'pino'
 // Local
@@ -32,6 +34,8 @@ export const createDependencies = ( config: Config, logger: Logger ): AppDepende
     logger,
     tokenService,
     cookieSecure: config.COOKIE_SECURE,
+    // Every way of starting the API runs it from apps/api.
+    webDir: resolve( '../web/dist' ),
     healthService: createHealthService( { healthRepo: healthRepository, logger } ),
     authService: createAuthService( {
       userRepo: userRepository, passwords: passwordService, tokens: tokenService,

@@ -15,6 +15,7 @@ import { createBookingRouter } from './routes/bookingRoutes.js'
 import { createEventRouter } from './routes/eventRoutes.js'
 import { createHealthRouter } from './routes/healthRoutes.js'
 import { createMeRouter } from './routes/meRoutes.js'
+import { createWebRouter } from './routes/webRoutes.js'
 import type { AuthService } from './services/authService.js'
 import type { BookingService } from './services/bookingService.js'
 import type { EventService } from './services/eventService.js'
@@ -31,11 +32,13 @@ export type AppDependencies = {
   bookingService: BookingService
   tokenService: TokenService
   cookieSecure: boolean
+  // The built web app. Unset in tests that only use the API.
+  webDir?: string
 }
 
 export const createApp = ( {
   logger, healthService, authService, eventService, posterService, bookingService,
-  tokenService, cookieSecure,
+  tokenService, cookieSecure, webDir,
 }: AppDependencies ): Express => {
   const requireAuth = createRequireAuth( tokenService )
   const adminOnly = [ requireAuth, requireAdmin ]
@@ -59,6 +62,10 @@ export const createApp = ( {
   app.use( '/api', () => {
     throw new AppError( 404, 'NOT_FOUND', 'Route not found' )
   } )
+
+  if( webDir ) {
+    app.use( createWebRouter( webDir ) )
+  }
 
   app.use( createErrorHandler( logger ) )
   return app
